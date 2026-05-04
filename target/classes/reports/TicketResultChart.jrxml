@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.21.0.final using JasperReports Library version 6.21.0-4f56c4f36cd19e17675219a9ac4692d5f0f13b06  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="TicketResultChart" pageWidth="842" pageHeight="595" orientation="Landscape" columnWidth="802" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="b748f429-f605-41a5-83d7-357bf08c436a">
+	<property name="com.jaspersoft.studio.unit." value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.pageHeight" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.pageWidth" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.topMargin" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.bottomMargin" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.leftMargin" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.rightMargin" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.columnWidth" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.columnSpacing" value="pixel"/>
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="NO_DATA_ADAPTER"/>
+	<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+	<queryString>
+		<![CDATA[ select * from (lottery.ticket_result)]]>
+	</queryString>
+	<field name="testNo" class="java.lang.String"/>
+	<field name="ticketNo" class="java.lang.String"/>
+	<field name="letter" class="java.lang.String"/>
+	<field name="fourNosLet" class="java.lang.Integer"/>
+	<field name="fourNos" class="java.lang.Integer"/>
+	<field name="threeNosLet" class="java.lang.Integer"/>
+	<field name="threeNos" class="java.lang.Integer"/>
+	<field name="twoNosLet" class="java.lang.Integer"/>
+	<field name="twoNos" class="java.lang.Integer"/>
+	<field name="oneNoLet" class="java.lang.Integer"/>
+	<field name="oneNo" class="java.lang.Integer"/>
+	<variable name="testAndTicket" class="java.lang.String">
+		<variableExpression><![CDATA["Test No : " + $F{testNo} + " | " + " Ticket No : " + $F{ticketNo}]]></variableExpression>
+	</variable>
+	<group name="grpTestAndTicket">
+		<groupExpression><![CDATA[$V{testAndTicket}]]></groupExpression>
+		<groupHeader>
+			<band height="515">
+				<lineChart>
+					<chart isShowLegend="false" evaluationTime="Group" evaluationGroup="grpTestAndTicket">
+						<reportElement x="1" y="70" width="800" height="210" printWhenGroupChanges="grpTestAndTicket" uuid="b041720a-3d2a-484f-9bd5-fe76533b2bc2"/>
+						<chartTitle/>
+						<chartSubtitle/>
+						<chartLegend/>
+					</chart>
+					<categoryDataset>
+						<dataset resetType="Group" resetGroup="grpTestAndTicket"/>
+						<categorySeries>
+							<seriesExpression><![CDATA["LETTER"]]></seriesExpression>
+							<categoryExpression><![CDATA[$F{letter}]]></categoryExpression>
+							<valueExpression><![CDATA[$F{threeNosLet}]]></valueExpression>
+						</categorySeries>
+					</categoryDataset>
+					<linePlot>
+						<plot/>
+						<categoryAxisFormat>
+							<axisFormat labelColor="#000000" tickLabelColor="#000000" axisLineColor="#000000"/>
+						</categoryAxisFormat>
+						<valueAxisFormat>
+							<axisFormat labelColor="#000000" tickLabelColor="#000000" axisLineColor="#000000"/>
+						</valueAxisFormat>
+					</linePlot>
+				</lineChart>
+				<lineChart>
+					<chart isShowLegend="false" evaluationTime="Group" evaluationGroup="grpTestAndTicket">
+						<reportElement x="1" y="340" width="800" height="165" printWhenGroupChanges="grpTestAndTicket" uuid="ffc0e056-fc60-43f3-b71e-8539a592ac72"/>
+						<chartTitle/>
+						<chartSubtitle/>
+						<chartLegend/>
+					</chart>
+					<categoryDataset>
+						<dataset resetType="Group" resetGroup="grpTestAndTicket"/>
+						<categorySeries>
+							<seriesExpression><![CDATA["LETTER"]]></seriesExpression>
+							<categoryExpression><![CDATA[$F{letter}]]></categoryExpression>
+							<valueExpression><![CDATA[$F{fourNos}]]></valueExpression>
+						</categorySeries>
+					</categoryDataset>
+					<linePlot>
+						<plot/>
+						<categoryAxisFormat>
+							<axisFormat labelColor="#000000" tickLabelColor="#000000" axisLineColor="#000000"/>
+						</categoryAxisFormat>
+						<valueAxisFormat>
+							<axisFormat labelColor="#000000" tickLabelColor="#000000" axisLineColor="#000000"/>
+						</valueAxisFormat>
+					</linePlot>
+				</lineChart>
+				<textField>
+					<reportElement x="671" y="10" width="130" height="30" uuid="aa1fb9b5-6dbf-4df4-89c0-98d51a9aee44"/>
+					<textElement textAlignment="Right">
+						<font size="14"/>
+					</textElement>
+					<textFieldExpression><![CDATA["Test No : " + $F{testNo}]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement x="10" y="10" width="200" height="30" uuid="236f877e-6cd0-4b60-b755-566a40d7f462"/>
+					<textElement textAlignment="Left">
+						<font size="14" isBold="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA["Ticket No : " + $F{ticketNo}]]></textFieldExpression>
+				</textField>
+				<staticText>
+					<reportElement x="320" y="40" width="130" height="30" uuid="8d06ea8e-284a-4862-bdbd-4c7b6f7d0fce"/>
+					<textElement textAlignment="Center">
+						<font size="12"/>
+					</textElement>
+					<text><![CDATA[3Nos + Letter]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="320" y="320" width="130" height="20" uuid="cea721d2-d5ee-48a6-baac-dac38e6e2839"/>
+					<textElement textAlignment="Center">
+						<font size="12"/>
+					</textElement>
+					<text><![CDATA[4Nos]]></text>
+				</staticText>
+			</band>
+		</groupHeader>
+	</group>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+</jasperReport>
